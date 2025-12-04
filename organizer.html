@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Organizer Portal - College Event Hub</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Organizer-page specific styles (keeps look consistent) */
+        
+        body {
+            background: inherit;
+        }
+        
+        .org-wrap {
+            max-width: 1100px;
+            margin: 110px auto;
+            padding: 16px;
+            color: #fff;
+        }
+        
+        .org-box {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 12px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+        
+        .org-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .muted {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+        
+        .input,
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            margin-top: 8px;
+        }
+        
+        .small-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            color: #fff;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .event-btn {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(135deg, #7f5af0, #ff6b6b);
+        }
+        
+        .org-list {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .event-item {
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width:900px) {
+            .org-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        label.muted {
+            display: block;
+            margin-top: 12px;
+            color: #fff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<<body class="organizer-page">
+    >
+    <div class="organizer-page-bg"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">College Event Hub</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link">Browse Events</a></li>
+                <li class="nav-item"><a href="organizer.html" class="nav-link active">Organizer</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="org-wrap">
+        <h1 style="margin-bottom:6px;">Organizer Portal</h1>
+        <p class="muted">Sign up or login as an organizer — you must verify via OTP (demo) before creating events.</p>
+
+        <div class="org-box org-grid">
+            <!-- Left: Create Event -->
+            <div>
+                <h3 style="margin-top:0">Create New Event</h3>
+
+                <div id="orgAuthNoticeArea"></div>
+
+                <form id="orgCreateForm" class="organizer-form" autocomplete="off">
+                    <label class="muted">Event Title</label>
+                    <input id="orgTitle" class="input" placeholder="e.g., Fashion Runway" required>
+
+                    <label class="muted">Category</label>
+                    <select id="orgCategory" class="input" required>
+            <option value="cultural">Cultural</option>
+            <option value="technical">Technical</option>
+            <option value="dance">Dance</option>
+            <option value="fashion">Fashion</option>
+            <option value="sports">Sports</option>
+          </select>
+
+                    <div style="display:flex;gap:8px;margin-top:8px;">
+                        <div style="flex:1;">
+                            <label class="muted">Date (YYYY-MM-DD)</label>
+                            <input id="orgDate" class="input" placeholder="2025-12-20" required>
+                        </div>
+                        <div style="width:140px;">
+                            <label class="muted">Time</label>
+                            <input id="orgTime" class="input" placeholder="18:00" required>
+                        </div>
+                    </div>
+
+                    <label class="muted">Venue</label>
+                    <input id="orgVenue" class="input" placeholder="Main Auditorium" required>
+
+                    <label class="muted">Total Seats</label>
+                    <input id="orgSeats" type="number" class="input" placeholder="120" required>
+
+                    <label class="muted">Registration Deadline (YYYY-MM-DD)</label>
+                    <input id="orgDeadline" class="input" placeholder="2025-12-18" required>
+
+                    <label class="muted">Poster Image URL (optional)</label>
+                    <input id="orgPoster" class="input" placeholder="https://...jpg">
+
+                    <label class="muted">Short Description</label>
+                    <textarea id="orgDesc" class="input" rows="3" placeholder="Brief description"></textarea>
+
+                    <div style="margin-top:12px;display:flex;gap:8px;">
+                        <button id="createEventBtn" class="event-btn" style="flex:1;" type="submit">Create Event</button>
+                        <button id="logoutOrganizer" class="event-btn" style="background:#ff6b6b; display:none;">Logout</button>
+                    </div>
+                </form>
+
+                <div id="orgCreateMsg" style="margin-top:8px; color:#fff;"></div>
+            </div>
+
+            <!-- Right: Login / Signup & List of my events -->
+            <div>
+                <div id="orgAuthBox" style="margin-bottom:14px;">
+                    <h3 style="margin-top:0">Organizer Sign Up / Login</h3>
+
+                    <div id="orgSignupArea">
+                        <label class="muted">Full name</label>
+                        <input id="orgSignupName" class="input" placeholder="Full name">
+                        <label class="muted">Email</label>
+                        <input id="orgSignupEmail" class="input" placeholder="email@college.edu">
+                        <label class="muted">Password</label>
+                        <input id="orgSignupPassword" class="input" type="password" placeholder="password">
+
+                        <div style="display:flex;gap:8px;margin-top:8px;">
+                            <button id="orgSignupBtn" class="small-btn" style="flex:1; background:#2ecc71;">Sign Up</button>
+                            <button id="orgLoginBtn" class="small-btn" style="flex:1;">Login</button>
+                        </div>
+                        <div id="orgAuthMsg" class="muted" style="margin-top:8px"></div>
+                    </div>
+
+                    <!-- OTP UI appended dynamically but include container to be safe -->
+                    <div id="orgOtpContainer" style="margin-top:10px; display:none;">
+                        <input id="orgOtpInput" placeholder="Enter OTP" class="input" style="margin-bottom:8px;" />
+                        <div style="display:flex;gap:8px;">
+                            <button id="orgVerifyOtpBtn" class="small-btn" style="flex:1; background:#7f5af0;">Verify OTP</button>
+                            <button id="orgResendOtpBtn" class="small-btn" style="flex:1; background:#ffaa33;">Resend OTP</button>
+                        </div>
+                        <div id="orgOtpNote" class="muted" style="margin-top:8px"></div>
+                    </div>
+                </div>
+
+                <div class="muted">Your Created Events</div>
+                <div id="orgEventsList" class="org-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="organizer.js"></script>
+    </body>
+
+</html>

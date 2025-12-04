@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Browse Events - College Event Hub</title>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">College Event Hub</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link active">Browse Events</a></li>
+                <li class="nav-item"><a href="login.html" class="nav-link">Login</a></li>
+                <li class="nav-item"><a href="signup.html" class="nav-link btn-signup">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="events-container">
+        <h1 class="events-title">Discover Events</h1>
+        <p class="events-subtitle">Find and register for exciting college events</p>
+
+        <!-- Search + Category Filters -->
+        <div style="max-width:1000px;margin:0 auto 20px;padding:0 10px;">
+            <!-- Search bar -->
+            <div class="events-search" style="display:flex;gap:10px;align-items:center;margin-bottom:14px;">
+                <input id="eventSearch" type="search" placeholder="Search events (name, category, description)..." style="flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff;outline:none;" />
+                <button id="clearSearch" class="filter-btn" style="padding:10px 14px;border-radius:12px;">Clear</button>
+            </div>
+
+            <!-- Category Filters (use data-filter attributes for reliable matching) -->
+            <div class="category-filters" role="toolbar" aria-label="Event categories">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="technical">Technical</button>
+                <button class="filter-btn" data-filter="cultural">Cultural</button>
+                <button class="filter-btn" data-filter="dance">Dance</button>
+                <!-- note: data-filter="fashion" matches event cards with data-category="fashion" -->
+                <button class="filter-btn" data-filter="fashion">Fashion</button>
+                <button class="filter-btn" data-filter="sports">Sports</button>
+                <!-- AI Recommendations tab -->
+                <button id="aiRecBtn" class="filter-btn" data-filter="recommendations" title="Personalized suggestions for you">
+  Personalized
+</button>
+            </div>
+
+            <!-- Inline explanation for AI Recommendations (keeps page intact if JS disabled) -->
+            <div id="aiRecInfo" class="ai-rec-info hidden" aria-hidden="true" style="max-width:1100px;margin:18px auto 0;">
+                <strong>Personalized AI Recommendations</strong>
+                <p>
+                    This feature suggests events you’ll likely enjoy based on your saved interests, past searches, and events you’ve already registered for. Click <em>Personalized</em> to open the recommendations page or hover/click here to read more
+                    about how suggestions are generated.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Events Grid -->
+    <section id="eventsGrid" class="events-grid">
+
+        <!-- ========== CULTURAL (6 events) ========== -->
+        <div class="event-card" data-category="cultural" data-day="Friday" data-date="2024-12-20" data-time="18:00" data-venue="Main Auditorium" data-total="200" data-filled="78" data-deadline="2024-12-18">
+            <div class="event-image">🎭</div>
+            <div class="event-content">
+                <h3 class="event-title">Cultural Fest — Unity Night</h3>
+                <p class="event-category">Cultural</p>
+                <p class="event-date">📅 Dec 20, 2024 — 18:00</p>
+                <p class="event-description">Music, drama and cultural stalls celebrating campus diversity.</p>
+                <p class="event-meta">📍 Main Auditorium</p>
+                <p class="event-seats">Seats: <span class="filled">78</span>/<span class="total">200</span> — <span class="left">122</span> left</p>
+                <p class="event-deadline">Register by: <strong>Dec 18, 2024</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="cultural" data-day="Saturday" data-date="2025-01-11" data-time="16:00" data-venue="Cultural Lawn" data-total="150" data-filled="90" data-deadline="2025-01-09">
+            <div class="event-image">🎤</div>
+            <div class="event-content">
+                <h3 class="event-title">Aarohana — Music Showcase</h3>
+                <p class="event-category">Cultural</p>
+                <p class="event-date">📅 Jan 11, 2025 — 16:00</p>
+                <p class="event-description">Bands, solo acts and open-mic performances from students.</p>
+                <p class="event-meta">📍 Cultural Lawn</p>
+                <p class="event-seats">Seats: <span class="filled">90</span>/<span class="total">150</span> — <span class="left">60</span> left</p>
+                <p class="event-deadline">Register by: <strong>Jan 09, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="cultural" data-day="Monday" data-date="2025-02-03" data-time="10:00" data-venue="Hall B" data-total="100" data-filled="42" data-deadline="2025-01-31">
+            <div class="event-image">🪔</div>
+            <div class="event-content">
+                <h3 class="event-title">Onam Celebration</h3>
+                <p class="event-category">Cultural</p>
+                <p class="event-date">📅 Feb 03, 2025 — 10:00</p>
+                <p class="event-description">Traditional dance, pookalam and a festive feast.</p>
+                <p class="event-meta">📍 Hall B</p>
+                <p class="event-seats">Seats: <span class="filled">42</span>/<span class="total">100</span> — <span class="left">58</span> left</p>
+                <p class="event-deadline">Register by: <strong>Jan 31, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="cultural" data-day="Tuesday" data-date="2025-03-05" data-time="19:00" data-venue="Open Stage" data-total="180" data-filled="130" data-deadline="2025-03-03">
+            <div class="event-image">🩰</div>
+            <div class="event-content">
+                <h3 class="event-title">Diwali Gala</h3>
+                <p class="event-category">Cultural</p>
+                <p class="event-date">📅 Mar 05, 2025 — 19:00</p>
+                <p class="event-description">Lanterns, performances and food stalls to celebrate lights.</p>
+                <p class="event-meta">📍 Open Stage</p>
+                <p class="event-seats">Seats: <span class="filled">130</span>/<span class="total">180</span> — <span class="left">50</span> left</p>
+                <p class="event-deadline">Register by: <strong>Mar 03, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="cultural" data-day="Sunday" data-date="2025-04-20" data-time="12:00" data-venue="Cultural Centre" data-total="120" data-filled="20" data-deadline="2025-04-18">
+            <div class="event-image">🖼️</div>
+            <div class="event-content">
+                <h3 class="event-title">Art & Crafts Fair</h3>
+                <p class="event-category">Cultural</p>
+                <p class="event-date">📅 Apr 20, 2025 — 12:00</p>
+                <p class="event-description">Student art exhibition and hands-on workshops.</p>
+                <p class="event-meta">📍 Cultural Centre</p>
+                <p class="event-seats">Seats: <span class="filled">20</span>/<span class="total">120</span> — <span class="left">100</span> left</p>
+                <p class="event-deadline">Register by: <strong>Apr 18, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="cultural" data-day="Saturday" data-date="2025-05-10" data-time="15:00" data-venue="College Square" data-total="90" data-filled="12" data-deadline="2025-05-08">
+            <div class="event-image">🥁</div>
+            <div class="event-content">
+                <h3 class="event-title">Folk Drums Meetup</h3>
+                <p class="event-category">Cultural</p>
+                <p class="event-date">📅 May 10, 2025 — 15:00</p>
+                <p class="event-description">Interactive drumming session and cultural exchange.</p>
+                <p class="event-meta">📍 College Square</p>
+                <p class="event-seats">Seats: <span class="filled">12</span>/<span class="total">90</span> — <span class="left">78</span> left</p>
+                <p class="event-deadline">Register by: <strong>May 08, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <!-- ========== TECH (6 events) ========== -->
+        <div class="event-card" data-category="technical" data-day="Monday" data-date="2025-01-20" data-time="14:00" data-venue="Lab 3" data-total="60" data-filled="12" data-deadline="2025-01-18">
+            <div class="event-image">🤖</div>
+            <div class="event-content">
+                <h3 class="event-title">AI Workshop</h3>
+                <p class="event-category">Technical</p>
+                <p class="event-date">📅 Jan 20, 2025 — 14:00</p>
+                <p class="event-description">Intro to AI, hands-on notebooks and demo projects.</p>
+                <p class="event-meta">📍 Lab 3</p>
+                <p class="event-seats">Seats: <span class="filled">12</span>/<span class="total">60</span> — <span class="left">48</span> left</p>
+                <p class="event-deadline">Register by: <strong>Jan 18, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="technical" data-day="Saturday" data-date="2025-02-08" data-time="10:00" data-venue="Tech Hall" data-total="120" data-filled="78" data-deadline="2025-02-06">
+            <div class="event-image">💻</div>
+            <div class="event-content">
+                <h3 class="event-title">Hackathon — CodeVerse</h3>
+                <p class="event-category">Technical</p>
+                <p class="event-date">📅 Feb 08, 2025 — 10:00</p>
+                <p class="event-description">24-hour hackathon with prizes and mentorship.</p>
+                <p class="event-meta">📍 Tech Hall</p>
+                <p class="event-seats">Seats: <span class="filled">78</span>/<span class="total">120</span> — <span class="left">42</span> left</p>
+                <p class="event-deadline">Register by: <strong>Feb 06, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="technical" data-day="Sunday" data-date="2025-03-02" data-time="09:30" data-venue="Innovation Lab" data-total="80" data-filled="25" data-deadline="2025-02-28">
+            <div class="event-image">🧠</div>
+            <div class="event-content">
+                <h3 class="event-title">Ideathon</h3>
+                <p class="event-category">Technical</p>
+                <p class="event-date">📅 Mar 02, 2025 — 09:30</p>
+                <p class="event-description">Pitch ideas, form teams and win incubation support.</p>
+                <p class="event-meta">📍 Innovation Lab</p>
+                <p class="event-seats">Seats: <span class="filled">25</span>/<span class="total">80</span> — <span class="left">55</span> left</p>
+                <p class="event-deadline">Register by: <strong>Feb 28, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="technical" data-day="Friday" data-date="2025-04-11" data-time="13:00" data-venue="Computer Center" data-total="100" data-filled="60" data-deadline="2025-04-09">
+            <div class="event-image">🔧</div>
+            <div class="event-content">
+                <h3 class="event-title">Debugging Race</h3>
+                <p class="event-category">Technical</p>
+                <p class="event-date">📅 Apr 11, 2025 — 13:00</p>
+                <p class="event-description">Fix bugs under time pressure — individual and team rounds.</p>
+                <p class="event-meta">📍 Computer Center</p>
+                <p class="event-seats">Seats: <span class="filled">60</span>/<span class="total">100</span> — <span class="left">40</span> left</p>
+                <p class="event-deadline">Register by: <strong>Apr 09, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="technical" data-day="Saturday" data-date="2025-05-17" data-time="11:00" data-venue="Auditorium A" data-total="50" data-filled="10" data-deadline="2025-05-15">
+            <div class="event-image">🏆</div>
+            <div class="event-content">
+                <h3 class="event-title">HackFest — Mini Challenges</h3>
+                <p class="event-category">Technical</p>
+                <p class="event-date">📅 May 17, 2025 — 11:00</p>
+                <p class="event-description">Short problem-solving rounds with leaderboard prizes.</p>
+                <p class="event-meta">📍 Auditorium A</p>
+                <p class="event-seats">Seats: <span class="filled">10</span>/<span class="total">50</span> — <span class="left">40</span> left</p>
+                <p class="event-deadline">Register by: <strong>May 15, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <!-- ========== SPORTS (6 events) ========== -->
+        <div class="event-card" data-category="sports" data-day="Wednesday" data-date="2025-01-15" data-time="09:00" data-venue="College Grounds" data-total="300" data-filled="201" data-deadline="2025-01-13">
+            <div class="event-image">⚽</div>
+            <div class="event-content">
+                <h3 class="event-title">Inter-College Sports Tournament</h3>
+                <p class="event-category">Sports</p>
+                <p class="event-date">📅 Jan 15, 2025 — 09:00</p>
+                <p class="event-description">Cricket, football, basketball and athletics.</p>
+                <p class="event-meta">📍 College Grounds</p>
+                <p class="event-seats">Seats: <span class="filled">201</span>/<span class="total">300</span> — <span class="left">99</span> left</p>
+                <p class="event-deadline">Register by: <strong>Jan 13, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="sports" data-day="Saturday" data-date="2025-02-22" data-time="08:00" data-venue="Stadium" data-total="500" data-filled="320" data-deadline="2025-02-20">
+            <div class="event-image">🏃</div>
+            <div class="event-content">
+                <h3 class="event-title">Marathon & Fun Run</h3>
+                <p class="event-category">Sports</p>
+                <p class="event-date">📅 Feb 22, 2025 — 08:00</p>
+                <p class="event-description">5K & 10K routes around campus with hydration stations.</p>
+                <p class="event-meta">📍 Stadium</p>
+                <p class="event-seats">Seats: <span class="filled">320</span>/<span class="total">500</span> — <span class="left">180</span> left</p>
+                <p class="event-deadline">Register by: <strong>Feb 20, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="sports" data-day="Sunday" data-date="2025-03-30" data-time="10:00" data-venue="Tennis Courts" data-total="40" data-filled="15" data-deadline="2025-03-28">
+            <div class="event-image">🎾</div>
+            <div class="event-content">
+                <h3 class="event-title">Tennis Doubles League</h3>
+                <p class="event-category">Sports</p>
+                <p class="event-date">📅 Mar 30, 2025 — 10:00</p>
+                <p class="event-description">Form doubles teams and compete over the semester.</p>
+                <p class="event-meta">📍 Tennis Courts</p>
+                <p class="event-seats">Seats: <span class="filled">15</span>/<span class="total">40</span> — <span class="left">25</span> left</p>
+                <p class="event-deadline">Register by: <strong>Mar 28, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="sports" data-day="Friday" data-date="2025-04-18" data-time="16:00" data-venue="Aquatics Center" data-total="60" data-filled="22" data-deadline="2025-04-16">
+            <div class="event-image">🏊</div>
+            <div class="event-content">
+                <h3 class="event-title">Swimming Gala</h3>
+                <p class="event-category">Sports</p>
+                <p class="event-date">📅 Apr 18, 2025 — 16:00</p>
+                <p class="event-description">Competitive swimming heats and relays.</p>
+                <p class="event-meta">📍 Aquatics Center</p>
+                <p class="event-seats">Seats: <span class="filled">22</span>/<span class="total">60</span> — <span class="left">38</span> left</p>
+                <p class="event-deadline">Register by: <strong>Apr 16, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="sports" data-day="Monday" data-date="2025-05-12" data-time="15:30" data-venue="Gymnasium" data-total="200" data-filled="80" data-deadline="2025-05-10">
+            <div class="event-image">🏀</div>
+            <div class="event-content">
+                <h3 class="event-title">Inter-Hall Basketball</h3>
+                <p class="event-category">Sports</p>
+                <p class="event-date">📅 May 12, 2025 — 15:30</p>
+                <p class="event-description">Knockout-style basketball tournament between halls.</p>
+                <p class="event-meta">📍 Gymnasium</p>
+                <p class="event-seats">Seats: <span class="filled">80</span>/<span class="total">200</span> — <span class="left">120</span> left</p>
+                <p class="event-deadline">Register by: <strong>May 10, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <!-- ========== FASHION (5 events) ========== -->
+        <div class="event-card" data-category="fashion" data-day="Friday" data-date="2025-01-10" data-time="19:00" data-venue="Ramp Hall" data-total="120" data-filled="65" data-deadline="2025-01-08">
+            <div class="event-image">👗</div>
+            <div class="event-content">
+                <h3 class="event-title">Fashion Runway</h3>
+                <p class="event-category">Fashion Show</p>
+                <p class="event-date">📅 Jan 10, 2025 — 19:00</p>
+                <p class="event-description">Walk the ramp and express your style!</p>
+                <p class="event-meta">📍 Ramp Hall</p>
+                <p class="event-seats">Seats: <span class="filled">65</span>/<span class="total">120</span> — <span class="left">55</span> left</p>
+                <p class="event-deadline">Register by: <strong>Jan 08, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="fashion" data-day="Saturday" data-date="2025-02-14" data-time="17:00" data-venue="Fashion Court" data-total="80" data-filled="14" data-deadline="2025-02-12">
+            <div class="event-image">👠</div>
+            <div class="event-content">
+                <h3 class="event-title">Fashionista Competition</h3>
+                <p class="event-category">Fashion Show</p>
+                <p class="event-date">📅 Feb 14, 2025 — 17:00</p>
+                <p class="event-description">Designers and models compete for seasonal themes.</p>
+                <p class="event-meta">📍 Fashion Court</p>
+                <p class="event-seats">Seats: <span class="filled">14</span>/<span class="total">80</span> — <span class="left">66</span> left</p>
+                <p class="event-deadline">Register by: <strong>Feb 12, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="fashion" data-day="Sunday" data-date="2025-03-23" data-time="12:00" data-venue="Style Arena" data-total="70" data-filled="5" data-deadline="2025-03-20">
+            <div class="event-image">🧵</div>
+            <div class="event-content">
+                <h3 class="event-title">Runway Prep Workshop</h3>
+                <p class="event-category">Fashion Show</p>
+                <p class="event-date">📅 Mar 23, 2025 — 12:00</p>
+                <p class="event-description">Model walk coaching, styling tips, and portfolio photos.</p>
+                <p class="event-meta">📍 Style Arena</p>
+                <p class="event-seats">Seats: <span class="filled">5</span>/<span class="total">70</span> — <span class="left">65</span> left</p>
+                <p class="event-deadline">Register by: <strong>Mar 20, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="fashion" data-day="Thursday" data-date="2025-04-03" data-time="18:30" data-venue="Fashion Court" data-total="50" data-filled="21" data-deadline="2025-04-01">
+            <div class="event-image">✨</div>
+            <div class="event-content">
+                <h3 class="event-title">Eco-Fashion Showcase</h3>
+                <p class="event-category">Fashion Show</p>
+                <p class="event-date">📅 Apr 03, 2025 — 18:30</p>
+                <p class="event-description">Sustainable fashion designs and upcycling demos.</p>
+                <p class="event-meta">📍 Fashion Court</p>
+                <p class="event-seats">Seats: <span class="filled">21</span>/<span class="total">50</span> — <span class="left">29</span> left</p>
+                <p class="event-deadline">Register by: <strong>Apr 01, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+        <div class="event-card" data-category="fashion" data-day="Saturday" data-date="2025-05-09" data-time="16:00" data-venue="Ramp Hall" data-total="100" data-filled="40" data-deadline="2025-05-07">
+            <div class="event-image">💫</div>
+            <div class="event-content">
+                <h3 class="event-title">Street Style Parade</h3>
+                <p class="event-category">Fashion Show</p>
+                <p class="event-date">📅 May 09, 2025 — 16:00</p>
+                <p class="event-description">Casual streetwear parade and pop-up stalls.</p>
+                <p class="event-meta">📍 Ramp Hall</p>
+                <p class="event-seats">Seats: <span class="filled">40</span>/<span class="total">100</span> — <span class="left">60</span> left</p>
+                <p class="event-deadline">Register by: <strong>May 07, 2025</strong></p>
+                <button class="event-btn register-btn">Register Now</button>
+            </div>
+        </div>
+
+    </section>
+
+
+
+    <!-- Cultural Event -->
+    <div class="event-card" data-category="cultural">
+        <div class="event-image">🎭</div>
+        <div class="event-content">
+            <h3 class="event-title">Cultural Fest</h3>
+            <p class="event-category">Cultural</p>
+            <p class="event-date">📅 December 20, 2024</p>
+            <p class="event-description">Celebrate diversity with music, art, and traditions!</p>
+            <button class="event-btn">Register Now</button>
+        </div>
+    </div>
+
+    <!-- Dance Event -->
+    <div class="event-card" data-category="dance">
+        <div class="event-image">💃</div>
+        <div class="event-content">
+            <h3 class="event-title">Dance Battle</h3>
+            <p class="event-category">Dance</p>
+            <p class="event-date">📅 January 5, 2025</p>
+            <p class="event-description">Show off your moves in this epic dance competition!</p>
+            <button class="event-btn">Register Now</button>
+        </div>
+    </div>
+
+    <!-- Fashion Show Event -->
+    <div class="event-card" data-category="fashion">
+        <div class="event-image">👗</div>
+        <div class="event-content">
+            <h3 class="event-title">Fashion Runway</h3>
+            <p class="event-category">Fashion Show</p>
+            <p class="event-date">📅 January 10, 2025</p>
+            <p class="event-description">Walk the ramp and express your style!</p>
+            <button class="event-btn">Register Now</button>
+        </div>
+    </div>
+
+    <!-- Sports Event -->
+    <div class="event-card" data-category="sports">
+        <div class="event-image">⚽</div>
+        <div class="event-content">
+            <h3 class="event-title">Sports Tournament</h3>
+            <p class="event-category">Sports</p>
+            <p class="event-date">📅 January 15, 2025</p>
+            <p class="event-description">Compete in cricket, football, and more!</p>
+            <button class="event-btn">Register Now</button>
+        </div>
+    </div>
+
+    <!-- Another Technical Event -->
+    <div class="event-card" data-category="technical">
+        <div class="event-image">🤖</div>
+        <div class="event-content">
+            <h3 class="event-title">AI Workshop</h3>
+            <p class="event-category">Technical</p>
+            <p class="event-date">📅 January 20, 2025</p>
+            <p class="event-description">Learn about Artificial Intelligence and Machine Learning!</p>
+            <button class="event-btn">Register Now</button>
+
+        </div>
+    </div>
+    </div>
+    </section>
+    </div>
+    <!-- ---------- MODALS & PANELS (Sign Up, Login, Register, Registered Events) ---------- -->
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+            <button class="modal-close" data-close="signupModal" title="Close">✕</button>
+            <h2 id="signupTitle">Create an account</h2>
+            <form id="signupForm" class="modal-form">
+                <label>
+        Full name
+        <input type="text" name="name" id="signupName" required placeholder="Your full name">
+      </label>
+
+                <label>
+        Email
+        <input type="email" name="email" id="signupEmail" required placeholder="you@college.edu">
+      </label>
+
+                <label>
+        Password
+        <input type="password" name="password" id="signupPassword" required minlength="6" placeholder="At least 6 characters">
+      </label>
+
+                <fieldset class="interests-fieldset">
+                    <legend>Interests (pick any)</legend>
+                    <label><input type="checkbox" name="interest" value="cultural"> Cultural</label>
+                    <label><input type="checkbox" name="interest" value="technical"> Technical</label>
+                    <label><input type="checkbox" name="interest" value="sports"> Sports</label>
+                    <label><input type="checkbox" name="interest" value="fashion"> Fashion</label>
+                    <label><input type="checkbox" name="interest" value="dance"> Dance</label>
+                    <label class="other-interest">
+          Other:
+          <input type="text" id="signupInterestOther" placeholder="Type your interest">
+        </label>
+                </fieldset>
+
+                <div class="modal-actions">
+                    <button type="submit" class="event-btn">Sign up</button>
+                </div>
+                <p class="modal-foot">Already have an account? <button type="button" id="openLoginFromSignup" class="link-btn">Login</button></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+            <button class="modal-close" data-close="loginModal" title="Close">✕</button>
+            <h2 id="loginTitle">Log in</h2>
+            <form id="loginForm" class="modal-form">
+                <label>
+        Email
+        <input type="email" name="email" id="loginEmail" required placeholder="you@college.edu">
+      </label>
+                <label>
+        Password
+        <input type="password" name="password" id="loginPassword" required placeholder="Your password">
+      </label>
+
+                <div class="modal-actions">
+                    <button type="submit" class="event-btn">Log in</button>
+                </div>
+                <p class="modal-foot">No account? <button type="button" id="openSignupFromLogin" class="link-btn">Create one</button></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Event Registration Modal -->
+    <div id="registerModal" class="modal hidden" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+            <button class="modal-close" data-close="registerModal" title="Close">✕</button>
+            <h2 id="registerTitle">Register for event</h2>
+            <form id="registerForm" class="modal-form">
+                <!-- We'll fill event id/title into these fields with JS when opened -->
+                <input type="hidden" id="regEventId">
+                <p class="selected-event-info"><strong id="regEventTitle">Event name</strong><br><span id="regEventWhen">Date — Time</span></p>
+
+                <label>
+        Full name
+        <input type="text" name="name" id="regName" required placeholder="Your full name">
+      </label>
+
+                <label>
+        Department
+        <input type="text" name="department" id="regDept" required placeholder="e.g. Computer Science">
+      </label>
+
+                <label>
+        Year / Semester
+        <input type="text" name="year" id="regYear" required placeholder="e.g. 3rd year">
+      </label>
+
+                <label>
+        USN / Student ID
+        <input type="text" name="usn" id="regUSN" required placeholder="e.g. 1BM00CS001">
+      </label>
+
+                <div class="modal-actions">
+                    <button type="submit" class="event-btn">Confirm registration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registered Events Panel (quick access for logged-in user) -->
+    <div id="registeredPanel" class="modal hidden" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="registeredTitle">
+            <button class="modal-close" data-close="registeredPanel" title="Close">✕</button>
+            <h2 id="registeredTitle">Your registered events</h2>
+            <div id="registeredList" class="registered-list">
+                <!-- JS will populate registered event items here -->
+                <p class="muted">No registered events yet.</p>
+            </div>
+        </div>
+    </div>
+    <!-- ---------- End modals & panels ---------- -->
+    <script src="script.js"></script>
+
+</body>
+
+
+</html>

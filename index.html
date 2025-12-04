@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>College Event Hub - Home</title>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">College Event Hub</div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="events.html" class="nav-link">Browse Events</a></li>
+                <li class="nav-item"><a href="login.html" class="nav-link">Login</a></li>
+                <li class="nav-item"><a href="signup.html" class="nav-link btn-signup">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+    <h1>Welcome to College Event Hub</h1>
+    <p>Your one-stop platform for all college events!</p>
+
+    <!-- ROLE SELECTOR -->
+    <div id="roleSelector" style="
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 60px;
+  z-index: 5000;
+">
+
+        <div style="
+    background: #1a1a1a;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 30px;
+    width: 90%; max-width: 450px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    color: white;
+    text-align: center;
+  ">
+            <h2 style="margin-bottom: 12px;">Choose Your Role</h2>
+            <p style="opacity: 0.8; margin-bottom: 20px;">Select how you want to use College Event Hub</p>
+
+            <button id="chooseStudent" class="filter-btn" style="width:100%; margin-bottom:12px; padding:12px;">I'm a Student</button>
+            <button id="chooseOrganizer" class="filter-btn" style="width:100%; padding:12px;">I'm an Organizer</button>
+
+            <label style="margin-top:14px; display:block;">
+      <input id="persistRole" type="checkbox"> Remember my choice
+    </label>
+            <script src="script.js"></script>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

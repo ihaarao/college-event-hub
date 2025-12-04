@@ -1,0 +1,1565 @@
+/* -------------------------------------------------------------
+  College Event Hub — Dark Modern Gradient Theme (glass surfaces)
+  Replaces visual palette & fonts only. Preserve JS/HTML.
+--------------------------------------------------------------- */
+
+
+/* Variables */
+
+:root {
+    --bg-1: #0f0b1a;
+    /* deep midnight */
+    --bg-2: #201034;
+    /* purple fade */
+    --accent-1: #7f5af0;
+    /* violet */
+    --accent-2: #ff6b6b;
+    /* coral */
+    --accent-3: #00d2ff;
+    /* teal/sky */
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --muted: rgba(255, 255, 255, 0.66);
+    --card-bg: rgba(255, 255, 255, 0.02);
+    --soft-shadow: 0 10px 30px rgba(3, 6, 12, 0.6);
+    --glass-strong: rgba(255, 255, 255, 0.06);
+    --ui-radius: 14px;
+    --max-width: 1400px;
+    --nav-height: 72px;
+}
+
+
+/* base + fonts */
+
+* {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Poppins', 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    margin: 0;
+    color: #e9e9f0;
+    background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 50%, #2b1445 100%);
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+    letter-spacing: 0.2px;
+}
+
+
+/* subtle animated gradient shift (slow) */
+
+body {
+    background-size: 300% 300%;
+    animation: bgShift 18s ease infinite;
+}
+
+@keyframes bgShift {
+    0% {
+        background-position: 10% 40%;
+    }
+    50% {
+        background-position: 90% 60%;
+    }
+    100% {
+        background-position: 10% 40%;
+    }
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    z-index: 1200;
+    background: linear-gradient(180deg, rgba(12, 10, 18, 0.45), rgba(12, 10, 18, 0.25));
+    backdrop-filter: blur(8px) saturate(120%);
+    box-shadow: 0 6px 20px rgba(2, 4, 8, 0.55);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.nav-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 28px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    color: #ffffff;
+    font-weight: 800;
+    font-family: 'Montserrat', 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.6px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: all .22s ease;
+    background: transparent;
+}
+
+.nav-link:hover {
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.nav-link.active {
+    color: #fff;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    box-shadow: 0 8px 26px rgba(127, 90, 240, 0.16), 0 2px 10px rgba(255, 107, 107, 0.06);
+}
+
+
+/* primary CTA */
+
+.btn-signup {
+    padding: 10px 18px !important;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 700;
+}
+
+.btn-signup:hover {
+    transform: translateY(-3px);
+}
+
+
+/* page header area (centred content for index) */
+
+h1 {
+    margin-top: calc(var(--nav-height) + 48px);
+    text-align: center;
+    font-family: 'Montserrat', 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 3.6rem;
+    color: #fff;
+    text-shadow: 0 6px 30px rgba(20, 10, 40, 0.5);
+    letter-spacing: -0.5px;
+}
+
+p {
+    color: var(--muted);
+    text-align: center;
+    margin-top: 10px;
+    font-size: 1.05rem;
+}
+
+
+/* Events container (page) */
+
+.events-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: calc(var(--nav-height) + 52px) 32px 80px;
+}
+
+
+/* Titles */
+
+.events-title {
+    font-family: 'Montserrat', 'Poppins', sans-serif;
+    font-size: 2.8rem;
+    color: #fff;
+    margin-bottom: 6px;
+    font-weight: 800;
+}
+
+.events-subtitle {
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-size: 1.05rem;
+}
+
+
+/* filters */
+
+.category-filters {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 12px 22px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    border-radius: 40px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .22s ease;
+    backdrop-filter: blur(6px);
+}
+
+.filter-btn:hover {
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+.filter-btn.active {
+    color: #fff;
+    background: linear-gradient(90deg, rgba(127, 90, 240, 0.14), rgba(0, 210, 255, 0.06));
+    box-shadow: 0 8px 30px rgba(127, 90, 240, 0.08);
+    border-color: transparent;
+}
+
+
+/* search input (if present) */
+
+#eventSearch {
+    padding: 11px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.02);
+    color: #fff;
+    outline: none;
+}
+
+#eventSearch::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* events grid */
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 22px;
+}
+
+
+/* individual event card (glass) */
+
+.event-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: var(--soft-shadow);
+    transition: transform .28s cubic-bezier(.2, .9, .3, 1), box-shadow .28s;
+    overflow: hidden;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 48px rgba(2, 4, 10, 0.6);
+    border-color: rgba(255, 255, 255, 0.06);
+}
+
+
+/* event image/icon area */
+
+.event-image {
+    width: 64px;
+    height: 64px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+
+/* event textual content */
+
+.event-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+    font-family: 'Montserrat';
+}
+
+.event-category {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: #fff;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+    box-shadow: 0 6px 18px rgba(127, 90, 240, 0.08);
+    margin-bottom: 10px;
+}
+
+.event-date {
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.event-description {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.98rem;
+    margin-bottom: 14px;
+}
+
+
+/* action buttons */
+
+.event-btn {
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(127, 90, 240, 0.12);
+}
+
+.event-btn:hover {
+    transform: translateY(-3px);
+}
+
+
+/* small secondary button like View */
+
+.event-btn.secondary {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    font-weight: 700;
+}
+
+
+/* Registered panel / modals (keep glass look but darker) */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 8, 12, 0.5), rgba(8, 8, 12, 0.5));
+    backdrop-filter: blur(6px);
+}
+
+.modal-panel {
+    position: relative;
+    width: min(980px, 96%);
+    border-radius: 16px;
+    padding: 22px;
+    background: linear-gradient(180deg, rgba(12, 14, 18, 0.96), rgba(18, 20, 24, 0.94));
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.7);
+}
+
+
+/* forms inputs kept consistent */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+
+/* small utility classes */
+
+.muted {
+    color: var(--muted);
+}
+
+.link-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+
+/* confetti (keep small but elegant) */
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--accent-1);
+    z-index: 2500;
+    pointer-events: none;
+}
+
+
+/* Toasts & small notifications placed bottom-right */
+
+.ceh-toast {
+    position: fixed;
+    right: 18px;
+    bottom: 26px;
+    background: linear-gradient(90deg, rgba(20, 20, 28, 0.9), rgba(30, 20, 40, 0.9));
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+
+/* registered cards inside panel */
+
+.registered-card {
+    border-radius: 10px;
+    padding: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+
+/* responsive tweaks */
+
+@media (max-width:920px) {
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+    .nav-container {
+        padding: 0 16px;
+    }
+    .events-container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    h1 {
+        font-size: 2.4rem;
+        margin-top: calc(var(--nav-height) + 28px);
+    }
+}
+
+
+/* small helper for headings inside organizer page */
+
+.organizer-heading {
+    font-family: 'Montserrat', 'Poppins', sans-serif;
+    font-size: 3.2rem;
+    color: #fff;
+    text-align: center;
+    margin-top: 28px;
+    text-shadow: 0 8px 20px rgba(5, 6, 10, 0.6);
+}
+
+
+/* ===== ORGANIZER PAGE FIXES — safe, isolated, non-breaking ===== */
+
+
+/* Organizer page wrapper */
+
+body.organizer-page {
+    background: linear-gradient(135deg, #1E1E2E, #2D2A4A) !important;
+    background-attachment: fixed !important;
+    color: #ffffff;
+}
+
+
+/* Organizer heading */
+
+body.organizer-page h1 {
+    font-size: 48px !important;
+    text-align: center !important;
+    font-weight: 700 !important;
+    margin-top: 40px !important;
+    color: #FFFFFF !important;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+
+/* Subheading text */
+
+body.organizer-page .muted-title {
+    text-align: center !important;
+    font-size: 18px !important;
+    margin-bottom: 25px !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+
+/* Main organizer box */
+
+body.organizer-page .org-box {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    backdrop-filter: blur(12px) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35) !important;
+    border-radius: 18px !important;
+    padding: 28px !important;
+}
+
+
+/* Input fields readable */
+
+body.organizer-page input,
+body.organizer-page select,
+body.organizer-page textarea {
+    background: rgba(0, 0, 0, 0.35) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #fff !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+}
+
+
+/* Placeholder visibility */
+
+body.organizer-page input::placeholder,
+body.organizer-page textarea::placeholder {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+
+/* ---- MINI Role Selector (Bottom–Center) ---- */
+
+#roleSelector {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(4px);
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding-bottom: 30px;
+    z-index: 5000;
+}
+
+
+/* smaller glass card */
+
+#roleSelector>div {
+    width: 200px !important;
+    /* MUCH smaller */
+    padding: 16px !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(18px) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+
+/* title */
+
+#roleSelector h2 {
+    font-size: 1.1rem !important;
+    margin-bottom: 6px !important;
+    font-weight: 700;
+}
+
+
+/* subtitle */
+
+#roleSelector p {
+    font-size: 0.8rem !important;
+    margin-bottom: 14px !important;
+    line-height: 1.2;
+    opacity: 0.9;
+}
+
+
+/* buttons */
+
+#roleSelector button {
+    padding: 8px !important;
+    font-size: 0.85rem !important;
+    border-radius: 10px !important;
+    margin-bottom: 10px;
+}
+
+
+/* checkbox */
+
+#roleSelector label {
+    font-size: 0.75rem !important;
+    margin-top: 6px !important;
+}
+
+
+/* ---- MINI Role Selector (Bottom–Center, NO BLUR) ---- */
+
+#roleSelector {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25) !important;
+    /* darker backdrop, no blur */
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding-bottom: 30px;
+    z-index: 5000;
+}
+
+
+/* small glass card (NO BLUR) */
+
+#roleSelector>div {
+    width: 200px !important;
+    padding: 16px !important;
+    border-radius: 14px !important;
+    background: rgba(20, 20, 20, 0.85) !important;
+    /* solid dark card */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+
+/* title */
+
+#roleSelector h2 {
+    font-size: 1.1rem !important;
+    margin-bottom: 6px !important;
+    font-weight: 700;
+}
+
+
+/* subtitle */
+
+#roleSelector p {
+    font-size: 0.8rem !important;
+    margin-bottom: 14px !important;
+    line-height: 1.2;
+    opacity: 0.9;
+}
+
+
+/* buttons */
+
+#roleSelector button {
+    padding: 8px !important;
+    font-size: 0.85rem !important;
+    border-radius: 10px !important;
+    margin-bottom: 10px;
+}
+
+
+/* checkbox */
+
+#roleSelector label {
+    font-size: 0.75rem !important;
+    margin-top: 6px !important;
+    color: #fff;
+}
+
+
+/* ---- MINI Role Selector (Bottom–Center, NO BLUR) ---- */
+
+#roleSelector {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25) !important;
+    /* darker backdrop, no blur */
+    align-items: flex-end !important;
+    justify-content: center !important;
+    padding-bottom: 30px;
+    z-index: 5000;
+}
+
+
+/* small glass card (NO BLUR) */
+
+#roleSelector>div {
+    width: 200px !important;
+    padding: 16px !important;
+    border-radius: 14px !important;
+    background: rgba(20, 20, 20, 0.85) !important;
+    /* solid dark card */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    text-align: center;
+}
+
+
+/* title */
+
+#roleSelector h2 {
+    font-size: 1.1rem !important;
+    margin-bottom: 6px !important;
+    font-weight: 700;
+}
+
+
+/* subtitle */
+
+#roleSelector p {
+    font-size: 0.8rem !important;
+    margin-bottom: 14px !important;
+    line-height: 1.2;
+    opacity: 0.9;
+}
+
+
+/* buttons */
+
+#roleSelector button {
+    padding: 8px !important;
+    font-size: 0.85rem !important;
+    border-radius: 10px !important;
+    margin-bottom: 10px;
+}
+
+
+/* checkbox */
+
+#roleSelector label {
+    font-size: 0.75rem !important;
+    margin-top: 6px !important;
+    color: #fff;
+}
+
+
+/* ------------------ STEP 1: Remove background blur for overlays ------------------
+   Ensures role selector and modal backdrops do not blur the page behind them.
+   Paste at the very end of style.css (append-only). Does NOT touch JS or HTML.
+----------------------------------------------------------------------------------*/
+
+
+/* Force no blur anywhere on overlays/backdrops */
+
+#roleSelector,
+#roleSelector>div,
+.modal-backdrop,
+.modal,
+.modal-panel,
+body::after,
+#roleSelector .modal-backdrop,
+.role-overlay,
+[style*="backdrop-filter"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+
+/* Make overlay semi-transparent but NOT blurred (keeps content visible) */
+
+#roleSelector {
+    background: rgba(0, 0, 0, 0.20) !important;
+    /* slightly dark overlay, no blur */
+}
+
+
+/* Keep role selector card solid/dark but with soft border */
+
+#roleSelector>div {
+    background: rgba(18, 18, 18, 0.90) !important;
+    /* solid dark card */
+    border: 1px solid rgba(255, 255, 255, 0.04) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
+    backdrop-filter: none !important;
+}
+
+
+/* Modal backdrop override (no blur) */
+
+.modal-backdrop {
+    background: rgba(0, 0, 0, 0.45) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+
+/* Subtle tweak: ensure page sheen overlay (body::after) does not blur */
+
+body::after {
+    opacity: 0.06 !important;
+    pointer-events: none;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+
+/* Safety: remove any inline backdrop-filter that may appear on elements */
+
+*[style*="backdrop-filter"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+
+/* ================== STEP 2 — Fancy Bold-Italic Headings + Shine ================== */
+
+
+/* Appended styles only — does not change structure or JS behavior */
+
+
+/* Heading font usage: Playfair Display for headings, Poppins for body */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Playfair Display", "Georgia", serif;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.03;
+    letter-spacing: -0.6px;
+    color: #fff;
+    /* fallback solid color */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    z-index: 5;
+}
+
+
+/* Larger, dramatic h1 */
+
+h1 {
+    font-size: clamp(2.4rem, 4.2vw, 4.0rem);
+    text-transform: none;
+    margin-bottom: 8px;
+    /* subtle deep shadow for depth */
+    text-shadow: 0 8px 24px rgba(14, 8, 30, 0.6);
+}
+
+
+/* Use gradient text for a shimmering effect (keeps fallback color) */
+
+.heading-shine {
+    /* apply this class to any heading you want the gradient shine on */
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.6) 35%, rgba(255, 255, 255, 0.98) 70%, rgba(255, 255, 255, 0.7) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    position: relative;
+    display: inline-block;
+    overflow: visible;
+}
+
+
+/* Animated sheen overlay for headings (glossy sweep) */
+
+.heading-shine::after {
+    content: "";
+    position: absolute;
+    left: -120%;
+    top: -4%;
+    width: 140%;
+    height: 110%;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.18) 45%, rgba(255, 255, 255, 0.0) 80%);
+    transform: skewX(-18deg);
+    filter: blur(6px);
+    opacity: 0.9;
+    pointer-events: none;
+    transition: transform 1.6s cubic-bezier(.2, .9, .3, 1), opacity 600ms ease;
+}
+
+
+/* Trigger sheen on hover & on load small animation */
+
+.heading-shine:hover::after,
+.heading-shine:focus::after {
+    transform: translateX(120%) skewX(-18deg);
+    opacity: 1;
+}
+
+
+/* subtle auto sweep once on load (does not loop) */
+
+.heading-shine[data-sweep="true"]::after {
+    animation: sweepOnce 1.4s ease 0.45s forwards;
+}
+
+@keyframes sweepOnce {
+    from {
+        transform: translateX(-120%) skewX(-18deg);
+        opacity: 0.95;
+    }
+    to {
+        transform: translateX(120%) skewX(-18deg);
+        opacity: 0.0;
+    }
+}
+
+
+/* Accent glow behind headings (soft) */
+
+.heading-accent {
+    position: relative;
+}
+
+.heading-accent::before {
+    content: "";
+    position: absolute;
+    inset: -6px -18px -12px -18px;
+    z-index: -1;
+    background: radial-gradient(600px 120px at 20% 10%, rgba(127, 90, 240, 0.12), rgba(0, 210, 255, 0.06) 28%, rgba(255, 107, 107, 0.04) 60%, transparent 70%);
+    border-radius: 10px;
+    filter: blur(20px);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+
+/* Slightly bolder event titles */
+
+.event-title {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+
+/* Maintain legibility on smaller screens */
+
+@media (max-width:720px) {
+    .heading-shine::after {
+        display: none;
+    }
+    h1 {
+        font-size: clamp(1.6rem, 5vw, 2.4rem);
+    }
+}
+
+
+/* Accessibility: reduce motion respects user preference */
+
+@media (prefers-reduced-motion: reduce) {
+    .heading-shine::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ===== Fix: centered small modal + proper backdrop closing behavior ===== */
+
+
+/* Paste at the end of style.css (append-only) */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    /* vertical center */
+    justify-content: center;
+    /* horizontal center */
+    z-index: 4000;
+    pointer-events: auto;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+    /* ensure it is behind the panel but catches clicks */
+    cursor: default;
+}
+
+
+/* small centered panel */
+
+.modal-panel {
+    position: relative;
+    z-index: 2;
+    width: min(720px, 92%);
+    /* small box */
+    max-width: 720px;
+    max-height: 84vh;
+    /* allow internal scrolling */
+    overflow: auto;
+    /* scroll inside panel */
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+    background: linear-gradient(180deg, rgba(18, 18, 20, 0.96), rgba(24, 24, 26, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+
+/* ensure clicks inside the panel do not propagate and close it */
+
+.modal-panel * {
+    pointer-events: auto;
+}
+
+
+/* make the close target obvious (optional) */
+
+.modal-close-hint {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    z-index: 3;
+    cursor: pointer;
+}
+
+
+/* When hidden, keep display:none for accessibility */
+
+.modal.hidden {
+    display: none !important;
+}
+
+
+/* make sure scrolling the panel does not prevent outside click detection */
+
+.modal-panel::-webkit-scrollbar {
+    width: 10px;
+}
+
+
+/* Remove the white dot placeholder completely */
+
+.event-poster-dot {
+    display: none !important;
+}
+
+
+/* Replace the calendar emoji with a clean icon */
+
+.event-date::before {
+    content: "⏱ ";
+    font-size: 1.1rem;
+    margin-right: 6px;
+    opacity: 0.85;
+}
+
+
+/* Replace category tag emoji or blank space with a glowing symbol */
+
+.event-category {
+    position: relative;
+}
+
+.event-category::before {
+    content: "◆";
+    /* classy diamond */
+    margin-right: 6px;
+    font-size: 0.9rem;
+    color: #ff8cde;
+    opacity: 0.9;
+}
+
+.event-title {
+    text-align: center;
+    width: 100%;
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.event-category {
+    background: linear-gradient(90deg, #7f5af0, #ff6b6b);
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: white;
+}
+
+
+/* ===== Organizer portal: improved animations, shine & micro-interactions ===== */
+
+
+/* Paste at the end of style.css (append-only). Visual-only changes. */
+
+
+/* entrance animation for the organizer modal/panel */
+
+.modal-panel {
+    transform-origin: center;
+    animation: organizerPanelIn 520ms cubic-bezier(.2, .9, .3, 1) both;
+}
+
+@keyframes organizerPanelIn {
+    0% {
+        transform: translateY(18px) scale(0.995);
+        opacity: 0;
+        filter: blur(6px);
+    }
+    60% {
+        transform: translateY(-6px) scale(1.006);
+        opacity: 1;
+        filter: blur(0);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+
+/* stronger shiny heading: applies to Playfair headings and .heading-shine */
+
+.organizer-heading,
+.organizer-heading.heading-shine {
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    letter-spacing: -0.6px;
+    text-align: center;
+    margin-bottom: 6px;
+    display: block;
+    position: relative;
+    z-index: 3;
+}
+
+
+/* ensure sheen is visible and faster for organizer */
+
+.organizer-heading.heading-shine::after {
+    transition: transform 1.1s cubic-bezier(.2, .9, .3, 1), opacity 450ms ease;
+    transform: translateX(-110%) skewX(-18deg);
+    opacity: 1;
+}
+
+.organizer-heading.heading-shine[data-sweep="true"]::after {
+    animation: sweepOnceFast 1.1s ease 0.18s forwards;
+}
+
+@keyframes sweepOnceFast {
+    from {
+        transform: translateX(-110%) skewX(-18deg);
+        opacity: 0.95;
+    }
+    to {
+        transform: translateX(120%) skewX(-18deg);
+        opacity: 0;
+    }
+}
+
+
+/* subtle pulsing accent behind organizer heading */
+
+.organizer-heading::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translateX(-50%) translateY(-50%);
+    width: 58%;
+    height: 48%;
+    z-index: -1;
+    border-radius: 14px;
+    background: radial-gradient(400px 140px at 20% 20%, rgba(127, 90, 240, 0.10), rgba(255, 107, 107, 0.04) 38%, transparent 60%);
+    filter: blur(40px);
+    opacity: 0.9;
+    transition: opacity 520ms ease;
+}
+
+
+/* form card micro-elevation on hover */
+
+.modal-panel form,
+.modal-panel .form-section {
+    transition: transform 260ms cubic-bezier(.2, .9, .3, 1), box-shadow 260ms ease;
+}
+
+.modal-panel form:hover,
+.modal-panel .form-section:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 52px rgba(0, 0, 0, 0.45);
+}
+
+
+/* input focus lift + label float */
+
+input,
+select,
+textarea {
+    transition: box-shadow 260ms var(--bg-ease), transform 260ms var(--bg-ease), border-color 220ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(127, 90, 240, 0.12);
+    border-color: rgba(127, 90, 240, 0.28);
+}
+
+
+/* fancy placeholders: slightly translucent and lifted on focus */
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.42);
+}
+
+input:focus::placeholder,
+textarea:focus::placeholder {
+    color: rgba(255, 255, 255, 0.28);
+}
+
+
+/* crisp primary button hover (organizer actions) */
+
+.organizer-create-btn,
+.organizer-action-btn,
+.modal-panel .btn-signup {
+    transition: transform 180ms cubic-bezier(.2, .9, .3, 1), box-shadow 220ms ease, filter 220ms ease;
+}
+
+.organizer-create-btn:hover,
+.organizer-action-btn:hover {
+    transform: translateY(-5px) scale(1.01);
+    filter: saturate(1.04);
+    box-shadow: 0 18px 46px rgba(127, 90, 240, 0.16);
+}
+
+
+/* created-event card: gentle float + hover reveal */
+
+.organizer-event-card {
+    transition: transform 300ms cubic-bezier(.2, .9, .3, 1), box-shadow 300ms ease, opacity 220ms ease;
+    transform-origin: center;
+}
+
+.organizer-event-card:hover {
+    transform: translateY(-10px) rotateX(2deg) scale(1.01);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.48);
+}
+
+
+/* sticky side area (signed-in info) gets fade/slide */
+
+.organizer-side {
+    transform: translateY(6px);
+    transition: transform 420ms var(--bg-ease), opacity 420ms ease;
+}
+
+.modal-panel.opened .organizer-side {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+
+/* make created events list scrollable while keeping glass look */
+
+#organizerEventsList {
+    max-height: calc(46vh);
+    overflow-y: auto;
+    padding: 8px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.008));
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+
+/* tiny entrance for each created event (stagger via JS if needed) */
+
+.organizer-event-card {
+    opacity: 0;
+    transform: translateY(8px) scale(0.996);
+    animation: eventFadeIn 420ms var(--bg-ease) forwards;
+}
+
+@keyframes eventFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* small hover glow for poster image */
+
+.organizer-event-poster {
+    transition: transform 260ms var(--bg-ease), box-shadow 260ms ease;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.organizer-event-poster:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+}
+
+
+/* subtle helper for the "signed in as" label */
+
+.organizer-signed {
+    font-weight: 700;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+}
+
+
+/* reduce motion for users who prefer reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-panel,
+    .organizer-event-card,
+    .event-card,
+    input,
+    .filter-btn,
+    .event-btn {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* ===== ORGANIZER CARD FLOAT / HOVER EFFECT ===== */
+
+.organizer-event-card {
+    animation: floatPulse 6s ease-in-out infinite;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.organizer-event-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+
+/* Gentle floating animation */
+
+@keyframes floatPulse {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+
+/* ===== ORGANIZER BACKGROUND: MOVING GRADIENT ===== */
+
+.organizer-page-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, #2b001f, #4b002f, #6e003f, #340018);
+    background-size: 300% 300%;
+    animation: moveGradient 18s ease infinite;
+    opacity: 0.9;
+}
+
+@keyframes moveGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* ===== Highlighted & Popping Tabs (filter chips + nav links) =====
+   - Glass + pop + glow for .filter-btn and .nav-link
+   - Keeps .active logic intact; purely visual.
+   - Paste at the very end of style.css
+================================================================= */
+
+
+/* stronger base for filter chips so they stand out */
+
+.filter-btn {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #f8f8fb;
+    padding: 12px 22px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    transition: transform .22s cubic-bezier(.2, .9, .3, 1), box-shadow .22s ease, background .22s ease;
+    backdrop-filter: blur(8px);
+}
+
+
+/* hover: subtle lift + glow */
+
+.filter-btn:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 18px 50px rgba(127, 90, 240, 0.12);
+}
+
+
+/* active: bright glass gradient and inner glow */
+
+.filter-btn.active {
+    background: linear-gradient(90deg, rgba(127, 90, 240, 0.14), rgba(255, 107, 107, 0.10));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 18px 48px rgba(127, 90, 240, 0.18), inset 0 -2px 18px rgba(255, 255, 255, 0.025);
+    transform: translateY(-8px) scale(1.04);
+}
+
+
+/* small pulsing highlight for "special" tabs (like 'Personalized') - add class 'highlighted' */
+
+.filter-btn.highlighted {
+    position: relative;
+    overflow: visible;
+}
+
+
+/* subtle pulse ring behind the highlighted button */
+
+.filter-btn.highlighted::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.92);
+    width: 120%;
+    height: 120%;
+    border-radius: 999px;
+    background: radial-gradient(closest-side, rgba(127, 90, 240, 0.08), transparent 60%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity .3s ease, transform .6s cubic-bezier(.2, .9, .3, 1);
+}
+
+
+/* animate pulse (used by JS to add short attention-grab) */
+
+.filter-btn.highlighted.pulse::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+    animation: highlightedPulse 1200ms ease-out;
+}
+
+@keyframes highlightedPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0;
+    }
+    30% {
+        transform: translate(-50%, -50%) scale(1.12);
+        opacity: .95;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.04);
+        opacity: 0;
+    }
+}
+
+
+/* NAV LINKS: make top tabs more noticeable */
+
+.nav-link {
+    padding: 8px 14px;
+    border-radius: 12px;
+    transition: background .22s ease, transform .18s ease, box-shadow .18s ease;
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 700;
+}
+
+
+/* nav hover */
+
+.nav-link:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(90deg, rgba(127, 90, 240, 0.12), rgba(255, 107, 107, 0.06));
+}
+
+
+/* nav active */
+
+.nav-link.active {
+    background: linear-gradient(90deg, #632902, #ff6b6b);
+    color: #fff;
+    box-shadow: 0 14px 40px rgba(127, 90, 240, 0.16);
+    transform: translateY(-4px) scale(1.02);
+}
+
+
+/* small responsive tweak so chips remain tappable on mobile */
+
+@media (max-width:720px) {
+    .filter-btn {
+        padding: 10px 14px;
+        font-size: 0.92rem;
+    }
+}
+
+
+/* accessibility: high-contrast focus */
+
+.filter-btn:focus,
+.nav-link:focus {
+    outline: 3px solid rgba(127, 90, 240, 0.18);
+    outline-offset: 4px;
+    box-shadow: 0 10px 30px rgba(127, 90, 240, 0.12);
+}
+
+
+/* Ensure personalized block (if you added a dedicated tab) is visible
+   Target by text using an attribute or just use .filter-btn[data-filter="personalized"] if available */
+
+.filter-btn[data-filter="personalized"],
+.filter-btn[data-filter="ai"] {
+    border-color: rgba(255, 255, 255, 0.06);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(127, 90, 240, 0.04));
+    color: #fff;
+}
